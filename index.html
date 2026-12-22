@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no, email=no, address=no">
+<meta name="theme-color" content="#6b1e34">
+<title>我和你表白，请问你是否同意</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236b1e34'/%3E%3Cpath d='M32 48C18 38 12 31 12 23.5 12 17.7 16.4 14 21.5 14c4 0 7.7 2.2 10.5 5.9C34.8 16.2 38.5 14 42.5 14 47.6 14 52 17.7 52 23.5 52 31 46 38 32 48Z' fill='%23fff4e8'/%3E%3C/svg%3E">
+<style>
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background-color: #6b1e34;
+    color: #3f1d29;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    touch-action: manipulation;
+    -ms-touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .bg {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: #6b1e34;
+    background-image:
+      radial-gradient(circle at 16% 12%, rgba(255, 190, 132, 0.3) 0%, rgba(255, 190, 132, 0) 42%),
+      radial-gradient(circle at 88% 86%, rgba(224, 94, 112, 0.34) 0%, rgba(224, 94, 112, 0) 48%),
+      linear-gradient(155deg, #7a243c 0%, #5b182c 56%, #471224 100%);
+  }
+
+  .bg::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-image: radial-gradient(rgba(255, 241, 230, 0.24) 1px, transparent 1.4px);
+    background-size: 24px 24px;
+    opacity: 0.3;
+  }
+
+  .bg-glow {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+  }
+
+  .bg-glow-one {
+    top: -120px;
+    left: -130px;
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(255, 197, 128, 0.26) 0%, rgba(255, 197, 128, 0) 70%);
+  }
+
+  .bg-glow-two {
+    right: -160px;
+    bottom: -180px;
+    width: 430px;
+    height: 430px;
+    background: radial-gradient(circle, rgba(244, 140, 146, 0.25) 0%, rgba(244, 140, 146, 0) 70%);
+  }
+
+  .bg-ring {
+    position: absolute;
+    top: 9%;
+    right: -110px;
+    width: 250px;
+    height: 250px;
+    border: 1px solid rgba(255, 235, 222, 0.14);
+    border-radius: 50%;
+  }
+
+  .bg-ring::after {
+    content: "";
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
+    border: 1px dashed rgba(255, 235, 222, 0.12);
+    border-radius: 50%;
+  }
+
+  .safe-probe {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    padding-top: constant(safe-area-inset-top);
+    padding-top: env(safe-area-inset-top);
+    padding-right: constant(safe-area-inset-right);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: constant(safe-area-inset-bottom);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: constant(safe-area-inset-left);
+    padding-left: env(safe-area-inset-left);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 68px;
+    padding-right: 20px;
+    padding-bottom: 28px;
+    padding-left: 20px;
+    padding-top: calc(68px + constant(safe-area-inset-top));
+    padding-right: calc(20px + constant(safe-area-inset-right));
+    padding-bottom: calc(28px + constant(safe-area-inset-bottom));
+    padding-left: calc(20px + constant(safe-area-inset-left));
+    padding-top: calc(68px + env(safe-area-inset-top));
+    padding-right: calc(20px + env(safe-area-inset-right));
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    padding-left: calc(20px + env(safe-area-inset-left));
+  }
+
+  .card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+    padding: 58px 26px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 32px;
+    background-color: #fff8ef;
+    background-image:
+      radial-gradient(circle at 14% 8%, rgba(255, 224, 192, 0.48) 0%, rgba(255, 224, 192, 0) 36%),
+      linear-gradient(180deg, #fffaf3 0%, #fff5e9 100%);
+    -webkit-box-shadow: 0 28px 60px rgba(36, 8, 20, 0.32), 0 2px 0 rgba(255, 255, 255, 0.7) inset;
+    box-shadow: 0 28px 60px rgba(36, 8, 20, 0.32), 0 2px 0 rgba(255, 255, 255, 0.7) inset;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    border-radius: 31px;
+    background-image: radial-gradient(rgba(123, 52, 70, 0.075) 0.7px, transparent 0.9px);
+    background-size: 6px 6px;
+    pointer-events: none;
+  }
+
+  .seal {
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    z-index: 5;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin-left: -38px;
+    border-radius: 50%;
+    background-color: #bd2847;
+    background-image: radial-gradient(circle at 35% 28%, #e55669 0%, #bd2847 58%, #8f1735 100%);
+    -webkit-box-shadow: 0 10px 22px rgba(92, 18, 38, 0.34), 0 0 0 5px rgba(255, 248, 239, 0.9);
+    box-shadow: 0 10px 22px rgba(92, 18, 38, 0.34), 0 0 0 5px rgba(255, 248, 239, 0.9);
+  }
+
+  .seal::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    bottom: 6px;
+    left: 6px;
+    border: 1px dashed rgba(255, 231, 218, 0.58);
+    border-radius: 50%;
+  }
+
+  .seal svg {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 34px;
+    height: 34px;
+  }
+
+  .question-panel,
+  .success-panel {
+    position: relative;
+    z-index: 1;
+  }
+
+  .title {
+    margin: 0;
+    color: #3f1d29;
+    font-size: 9vw;
+    font-weight: 800;
+    line-height: 1.34;
+    letter-spacing: 0.005em;
+    text-align: center;
+  }
+
+  .title-line {
+    display: block;
+  }
+
+  .mark {
+    display: inline-block;
+    padding: 0 2px;
+    background-image: linear-gradient(transparent 64%, rgba(241, 174, 92, 0.58) 64%, rgba(241, 174, 92, 0.58) 92%, transparent 92%);
+    border-radius: 3px;
+  }
+
+  .subcopy {
+    margin: 14px 0 0;
+    color: #8c5563;
+    font-size: 15px;
+    line-height: 1.7;
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  .actions {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 30px;
+  }
+
+  .yes-slot {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 154px;
+    flex: 1 1 154px;
+    width: 154px;
+    max-width: 170px;
+    height: 60px;
+    min-width: 0;
+  }
+
+  .no-slot {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 96px;
+    flex: 0 0 96px;
+    width: 96px;
+    height: 54px;
+    margin-left: 12px;
+  }
+
+  .btn {
+    position: relative;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: 0;
+    outline: 0;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+    -ms-touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .btn:focus {
+    outline: none;
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid rgba(241, 174, 92, 0.9);
+    outline-offset: 4px;
+  }
+
+  .yes-btn {
+    padding: 0 12px 0 22px;
+    border-radius: 999px;
+    background-color: #c22a4a;
+    background-image: linear-gradient(135deg, #d93c59 0%, #bd2344 60%, #a81b3a 100%);
+    color: #fffaf4;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    -webkit-box-shadow: 0 12px 24px rgba(176, 28, 60, 0.3), 0 1px 0 rgba(255, 255, 255, 0.32) inset;
+    box-shadow: 0 12px 24px rgba(176, 28, 60, 0.3), 0 1px 0 rgba(255, 255, 255, 0.32) inset;
+    -webkit-transition: -webkit-transform 120ms ease, -webkit-box-shadow 120ms ease;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+
+  .yes-btn svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    margin-left: 8px;
+    -webkit-flex: 0 0 18px;
+    flex: 0 0 18px;
+  }
+
+  .yes-btn:active {
+    -webkit-transform: translateY(2px) scale(0.985);
+    transform: translateY(2px) scale(0.985);
+    -webkit-box-shadow: 0 6px 14px rgba(176, 28, 60, 0.28), 0 1px 0 rgba(255, 255, 255, 0.24) inset;
+    box-shadow: 0 6px 14px rgba(176, 28, 60, 0.28), 0 1px 0 rgba(255, 255, 255, 0.24) inset;
+  }
+
+  .no-btn {
+    border: 1.5px solid rgba(126, 63, 82, 0.34);
+    border-radius: 999px;
+    background-color: rgba(255, 252, 247, 0.68);
+    color: #7e3f52;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+  }
+
+  .no-btn.is-floating {
+    position: fixed;
+    z-index: 60;
+    margin: 0;
+    background-color: #fffaf5;
+    -webkit-box-shadow: 0 12px 28px rgba(57, 17, 34, 0.22);
+    box-shadow: 0 12px 28px rgba(57, 17, 34, 0.22);
+  }
+
+  .hint {
+    margin: 22px 0 0;
+    color: #a06b78;
+    font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+    text-align: center;
+  }
+
+  .success-panel {
+    display: none;
+    padding: 2px 0 6px;
+    text-align: center;
+  }
+
+  .success-panel.is-visible {
+    display: block;
+  }
+
+  .success-emblem {
+    position: relative;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    width: 86px;
+    height: 86px;
+    margin: 0 auto 22px;
+    border: 1px solid #f1c8bb;
+    border-radius: 50%;
+    background-color: #fbe2d7;
+    -webkit-box-shadow: 0 0 0 8px rgba(251, 226, 215, 0.46);
+    box-shadow: 0 0 0 8px rgba(251, 226, 215, 0.46);
+  }
+
+  .success-emblem::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    bottom: 5px;
+    left: 5px;
+    border: 1px dashed rgba(190, 44, 75, 0.28);
+    border-radius: 50%;
+  }
+
+  .success-emblem svg {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 46px;
+    height: 46px;
+  }
+
+  .success-title {
+    margin: 0;
+    color: #3f1d29;
+    font-size: 8vw;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0.005em;
+  }
+
+  .success-copy {
+    max-width: 300px;
+    margin: 16px auto 0;
+    color: #7c4858;
+    font-size: 15px;
+    line-height: 1.9;
+    letter-spacing: 0.03em;
+  }
+
+  .success-rule {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin: 22px auto 18px;
+  }
+
+  .success-rule span {
+    display: block;
+    width: 44px;
+    height: 1px;
+    background-color: rgba(126, 63, 82, 0.26);
+  }
+
+  .success-rule svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    margin: 0 10px;
+  }
+
+  .success-sign {
+    margin: 0;
+    color: #b52645;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: 0.12em;
+  }
+
+  .confetti-layer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
+    display: none;
+    overflow: hidden;
+    border-radius: 31px;
+    pointer-events: none;
+  }
+
+  .confetti-layer.is-on {
+    display: block;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    top: 16px;
+    display: block;
+    width: 8px;
+    height: 12px;
+    border-radius: 2px;
+    opacity: 0;
+    -webkit-animation-duration: 1.9s;
+    animation-duration: 1.9s;
+    -webkit-animation-timing-function: cubic-bezier(0.18, 0.72, 0.3, 1);
+    animation-timing-function: cubic-bezier(0.18, 0.72, 0.3, 1);
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+  }
+
+  .confetti-layer.is-on .confetti-piece {
+    -webkit-animation-name: confetti-left;
+    animation-name: confetti-left;
+  }
+
+  .confetti-piece.c1 { left: 12%; width: 7px; height: 7px; border-radius: 50%; background-color: #e7a85d; -webkit-animation-delay: 0.04s; animation-delay: 0.04s; }
+  .confetti-piece.c2 { left: 22%; background-color: #c92c4a; -webkit-animation-delay: 0.18s; animation-delay: 0.18s; -webkit-animation-name: confetti-right; animation-name: confetti-right; }
+  .confetti-piece.c3 { left: 32%; width: 6px; height: 6px; border-radius: 50%; background-color: #f0bd75; -webkit-animation-delay: 0.1s; animation-delay: 0.1s; }
+  .confetti-piece.c4 { left: 42%; width: 9px; height: 6px; background-color: #8ea37f; -webkit-animation-delay: 0.28s; animation-delay: 0.28s; }
+  .confetti-piece.c5 { left: 50%; background-color: #d94360; -webkit-animation-delay: 0.02s; animation-delay: 0.02s; -webkit-animation-name: confetti-right; animation-name: confetti-right; }
+  .confetti-piece.c6 { left: 60%; width: 7px; height: 7px; border-radius: 50%; background-color: #e7a85d; -webkit-animation-delay: 0.22s; animation-delay: 0.22s; }
+  .confetti-piece.c7 { left: 70%; background-color: #8ea37f; -webkit-animation-delay: 0.12s; animation-delay: 0.12s; -webkit-animation-name: confetti-right; animation-name: confetti-right; }
+  .confetti-piece.c8 { left: 80%; width: 6px; height: 6px; border-radius: 50%; background-color: #c92c4a; -webkit-animation-delay: 0.3s; animation-delay: 0.3s; }
+  .confetti-piece.c9 { left: 88%; width: 8px; height: 11px; background-color: #f0bd75; -webkit-animation-delay: 0.08s; animation-delay: 0.08s; -webkit-animation-name: confetti-right; animation-name: confetti-right; }
+  .confetti-piece.c10 { left: 17%; width: 9px; height: 6px; background-color: #e7838f; -webkit-animation-delay: 0.36s; animation-delay: 0.36s; }
+  .confetti-piece.c11 { left: 55%; width: 7px; height: 7px; border-radius: 50%; background-color: #f0bd75; -webkit-animation-delay: 0.4s; animation-delay: 0.4s; -webkit-animation-name: confetti-right; animation-name: confetti-right; }
+  .confetti-piece.c12 { left: 76%; width: 9px; height: 6px; background-color: #c92c4a; -webkit-animation-delay: 0.34s; animation-delay: 0.34s; }
+
+  .confetti-layer.is-on .confetti-piece.c2,
+  .confetti-layer.is-on .confetti-piece.c5,
+  .confetti-layer.is-on .confetti-piece.c7,
+  .confetti-layer.is-on .confetti-piece.c9,
+  .confetti-layer.is-on .confetti-piece.c11 {
+    -webkit-animation-name: confetti-right;
+    animation-name: confetti-right;
+  }
+
+  .confetti-layer.is-on .confetti-piece.c1,
+  .confetti-layer.is-on .confetti-piece.c3,
+  .confetti-layer.is-on .confetti-piece.c4,
+  .confetti-layer.is-on .confetti-piece.c6,
+  .confetti-layer.is-on .confetti-piece.c8,
+  .confetti-layer.is-on .confetti-piece.c10,
+  .confetti-layer.is-on .confetti-piece.c12 {
+    -webkit-animation-name: confetti-left;
+    animation-name: confetti-left;
+  }
+
+  @-webkit-keyframes confetti-left {
+    0% { opacity: 0; -webkit-transform: translate3d(0, 40px, 0) rotate(0deg) scale(0.4); transform: translate3d(0, 40px, 0) rotate(0deg) scale(0.4); }
+    14% { opacity: 1; }
+    100% { opacity: 0; -webkit-transform: translate3d(-54px, 350px, 0) rotate(-220deg) scale(1); transform: translate3d(-54px, 350px, 0) rotate(-220deg) scale(1); }
+  }
+
+  @keyframes confetti-left {
+    0% { opacity: 0; -webkit-transform: translate3d(0, 40px, 0) rotate(0deg) scale(0.4); transform: translate3d(0, 40px, 0) rotate(0deg) scale(0.4); }
+    14% { opacity: 1; }
+    100% { opacity: 0; -webkit-transform: translate3d(-54px, 350px, 0) rotate(-220deg) scale(1); transform: translate3d(-54px, 350px, 0) rotate(-220deg) scale(1); }
+  }
+
+  @-webkit-keyframes confetti-right {
+    0% { opacity: 0; -webkit-transform: translate3d(0, 40px, 0) rotate(0deg) scale(0.4); transform: translate3d(0, 40px, 0) rotate(0deg) scale(0.4); }
+    14% { opacity: 1; }
+    100% { opacity: 0; -webkit-transform: translate3d(58px, 360px, 0) rotate(240deg) scale(1); transform: translate3d(58px, 360px, 0) rotate(240deg) scale(1); }
+  }
+
+  @keyframes confetti-right {
+    0% { opacity: 0; -webkit-transform: translate3d(0, 40px, 0) rotate(0deg) scale(0.4); transform: translate3d(0, 40px, 0) rotate(0deg) scale(0.4); }
+    14% { opacity: 1; }
+    100% { opacity: 0; -webkit-transform: translate3d(58px, 360px, 0) rotate(240deg) scale(1); transform: translate3d(58px, 360px, 0) rotate(240deg) scale(1); }
+  }
+
+  .footnote {
+    position: relative;
+    z-index: 1;
+    margin: 24px 0 0;
+    color: rgba(255, 239, 229, 0.72);
+    font-size: 14px;
+    line-height: 1.7;
+    letter-spacing: 0.12em;
+    text-align: center;
+  }
+
+  @media (min-width: 360px) {
+    .card {
+      padding-right: 28px;
+      padding-left: 28px;
+    }
+
+    .success-title {
+      font-size: 31px;
+    }
+  }
+
+  @media (min-width: 420px) {
+    .title {
+      font-size: 39px;
+    }
+
+    .success-title {
+      font-size: 34px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .title {
+      font-size: 42px;
+    }
+
+    .subcopy {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 340px) {
+    .page {
+      padding-right: 14px;
+      padding-right: calc(14px + constant(safe-area-inset-right));
+      padding-right: calc(14px + env(safe-area-inset-right));
+      padding-left: 14px;
+      padding-left: calc(14px + constant(safe-area-inset-left));
+      padding-left: calc(14px + env(safe-area-inset-left));
+    }
+
+    .card {
+      padding-right: 21px;
+      padding-left: 21px;
+    }
+
+    .no-slot {
+      -webkit-flex-basis: 90px;
+      flex-basis: 90px;
+      width: 90px;
+      margin-left: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .confetti-layer {
+      display: none !important;
+    }
+
+    .yes-btn,
+    .confetti-piece {
+      -webkit-animation-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      -webkit-transition-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="bg-glow bg-glow-one"></span>
+  <span class="bg-glow bg-glow-two"></span>
+  <span class="bg-ring"></span>
+</div>
+<div class="safe-probe" id="safeProbe" aria-hidden="true"></div>
+
+<main class="page" id="page">
+  <section class="card" id="card" aria-labelledby="mainTitle">
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 31.2C11.2 24.8 7 20 7 14.8C7 10.8 10 8.2 13.4 8.2C16 8.2 18.4 9.7 20 12.2C21.6 9.7 24 8.2 26.6 8.2C30 8.2 33 10.8 33 14.8C33 20 28.8 24.8 20 31.2Z" fill="#FFF4E8"/>
+      </svg>
+    </div>
+
+    <div class="question-panel" id="questionPanel">
+      <h1 class="title" id="mainTitle"><span class="title-line">我和你表白，</span><span class="title-line">请问你是否<span class="mark">同意</span></span></h1>
+      <p class="subcopy">认真问的，不是一时兴起。</p>
+
+      <div class="actions" id="actions">
+        <div class="yes-slot">
+          <div class="btn yes-btn" id="yesBtn" role="button" tabindex="0" aria-label="是">是<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M10 16.1C5.4 12.8 3 10.1 3 6.9C3 4.8 4.6 3.3 6.5 3.3C8 3.3 9.2 4.1 10 5.4C10.8 4.1 12 3.3 13.5 3.3C15.4 3.3 17 4.8 17 6.9C17 10.1 14.6 12.8 10 16.1Z" fill="#FFF4E8"/></svg></div>
+        </div>
+        <div class="no-slot" id="noSlot">
+          <div class="btn no-btn" id="noBtn" role="button" tabindex="0" aria-label="否">否</div>
+        </div>
+      </div>
+
+      <p class="hint" id="hint">“否”有一点害羞，碰到就会躲开。</p>
+    </div>
+
+    <div class="success-panel" id="successPanel" role="status" aria-live="polite" aria-hidden="true">
+      <div class="success-emblem" aria-hidden="true">
+        <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M26 40.8C14.8 32.8 9.4 27 9.4 20.2C9.4 15.2 13.1 11.9 17.4 11.9C20.7 11.9 23.7 13.8 26 16.9C28.3 13.8 31.3 11.9 34.6 11.9C38.9 11.9 42.6 15.2 42.6 20.2C42.6 27 37.2 32.8 26 40.8Z" fill="#C92C4A"/>
+          <path d="M11.5 12.2L13 8.8L14.5 12.2L17.9 13.7L14.5 15.2L13 18.6L11.5 15.2L8.1 13.7L11.5 12.2Z" fill="#E7A85D"/>
+          <path d="M41.2 34.9L42.1 32.7L43.1 34.9L45.3 35.8L43.1 36.8L42.1 39L41.2 36.8L39 35.8L41.2 34.9Z" fill="#E7A85D"/>
+          <circle cx="43.2" cy="10.8" r="1.8" fill="#F0BD75"/>
+          <circle cx="8.4" cy="35.8" r="1.5" fill="#E7838F"/>
+        </svg>
+      </div>
+      <h2 class="success-title" id="successTitle">我就知道你会同意！</h2>
+      <p class="success-copy">谢谢你，让今天成为我们故事里<br>最特别的一天。<br>往后的日子，想和你一起慢慢过。</p>
+      <div class="success-rule" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 17C4.8 13.4 2.4 10.5 2.4 7.2C2.4 5 4.1 3.4 6.1 3.4C7.7 3.4 9 4.3 10 5.7C11 4.3 12.3 3.4 13.9 3.4C15.9 3.4 17.6 5 17.6 7.2C17.6 10.5 15.2 13.4 10 17Z" fill="#C92C4A"/></svg>
+        <span></span>
+      </div>
+      <p class="success-sign">余生请多指教。</p>
+    </div>
+
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true">
+      <i class="confetti-piece c1"></i>
+      <i class="confetti-piece c2"></i>
+      <i class="confetti-piece c3"></i>
+      <i class="confetti-piece c4"></i>
+      <i class="confetti-piece c5"></i>
+      <i class="confetti-piece c6"></i>
+      <i class="confetti-piece c7"></i>
+      <i class="confetti-piece c8"></i>
+      <i class="confetti-piece c9"></i>
+      <i class="confetti-piece c10"></i>
+      <i class="confetti-piece c11"></i>
+      <i class="confetti-piece c12"></i>
+    </div>
+  </section>
+
+  <p class="footnote">愿每一次认真，都被温柔回应。</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var yesBtn = document.getElementById("yesBtn");
+  var noBtn = document.getElementById("noBtn");
+  var noSlot = document.getElementById("noSlot");
+  var questionPanel = document.getElementById("questionPanel");
+  var successPanel = document.getElementById("successPanel");
+  var confettiLayer = document.getElementById("confettiLayer");
+  var safeProbe = document.getElementById("safeProbe");
+
+  var hasDodged = false;
+  var lastTouchAt = 0;
+  var clickLockedUntil = 0;
+  var EDGE_GAP = 20;
+
+  function now() {
+    return new Date().getTime();
+  }
+
+  function getSafeInsets() {
+    var result = { top: 0, right: 0, bottom: 0, left: 0 };
+    if (!safeProbe || !window.getComputedStyle) {
+      return result;
+    }
+    try {
+      var styles = window.getComputedStyle(safeProbe);
+      result.top = parseFloat(styles.paddingTop) || 0;
+      result.right = parseFloat(styles.paddingRight) || 0;
+      result.bottom = parseFloat(styles.paddingBottom) || 0;
+      result.left = parseFloat(styles.paddingLeft) || 0;
+    } catch (err) {
+      return result;
+    }
+    return result;
+  }
+
+  function getViewport() {
+    return {
+      width: window.innerWidth || document.documentElement.clientWidth || 320,
+      height: window.innerHeight || document.documentElement.clientHeight || 480
+    };
+  }
+
+  function getBounds(buttonWidth, buttonHeight) {
+    var viewport = getViewport();
+    var safe = getSafeInsets();
+    var minLeft = EDGE_GAP + safe.left;
+    var minTop = EDGE_GAP + safe.top;
+    var maxLeft = viewport.width - EDGE_GAP - safe.right - buttonWidth;
+    var maxTop = viewport.height - EDGE_GAP - safe.bottom - buttonHeight;
+
+    if (maxLeft < minLeft) {
+      maxLeft = minLeft;
+    }
+    if (maxTop < minTop) {
+      maxTop = minTop;
+    }
+
+    return {
+      minLeft: minLeft,
+      maxLeft: maxLeft,
+      minTop: minTop,
+      maxTop: maxTop
+    };
+  }
+
+  function overlaps(left, top, width, height, rect, gap) {
+    return !(
+      left + width + gap <= rect.left ||
+      left >= rect.left + rect.width + gap ||
+      top + height + gap <= rect.top ||
+      top >= rect.top + rect.height + gap
+    );
+  }
+
+  function dodgeNoButton() {
+    if (!noBtn || !noSlot) {
+      return;
+    }
+
+    var rect = noBtn.getBoundingClientRect();
+    var buttonWidth = rect.width || noBtn.offsetWidth || 96;
+    var buttonHeight = rect.height || noBtn.offsetHeight || 54;
+    var bounds = getBounds(buttonWidth, buttonHeight);
+
+    clickLockedUntil = now() + 600;
+
+    if (!hasDodged) {
+      noSlot.style.width = Math.ceil(buttonWidth) + "px";
+      noSlot.style.height = Math.ceil(buttonHeight) + "px";
+      noBtn.style.width = Math.ceil(buttonWidth) + "px";
+      noBtn.style.height = Math.ceil(buttonHeight) + "px";
+      noBtn.className = "btn no-btn is-floating";
+      hasDodged = true;
+    }
+
+    var yesRect = yesBtn.getBoundingClientRect();
+    var currentLeft = rect.left;
+    var currentTop = rect.top;
+    var bestLeft = bounds.minLeft;
+    var bestTop = bounds.minTop;
+    var bestScore = -1;
+    var attempt;
+    var candidateLeft;
+    var candidateTop;
+    var deltaX;
+    var deltaY;
+    var score;
+
+    for (attempt = 0; attempt < 20; attempt++) {
+      candidateLeft = bounds.minLeft + Math.random() * (bounds.maxLeft - bounds.minLeft);
+      candidateTop = bounds.minTop + Math.random() * (bounds.maxTop - bounds.minTop);
+      deltaX = candidateLeft - currentLeft;
+      deltaY = candidateTop - currentTop;
+      score = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+
+      if (!overlaps(candidateLeft, candidateTop, buttonWidth, buttonHeight, yesRect, 14)) {
+        score += 1200;
+      }
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestLeft = candidateLeft;
+        bestTop = candidateTop;
+      }
+    }
+
+    bestLeft = Math.max(bounds.minLeft, Math.min(bestLeft, bounds.maxLeft));
+    bestTop = Math.max(bounds.minTop, Math.min(bestTop, bounds.maxTop));
+
+    noBtn.style.left = Math.round(bestLeft) + "px";
+    noBtn.style.top = Math.round(bestTop) + "px";
+  }
+
+  function onNoTouchStart(event) {
+    if (event && event.preventDefault) {
+      event.preventDefault();
+    }
+    lastTouchAt = now();
+    dodgeNoButton();
+  }
+
+  function onNoPointerDown(event) {
+    if (event && event.pointerType === "touch") {
+      return;
+    }
+    if (now() - lastTouchAt < 700) {
+      return;
+    }
+    if (event && event.preventDefault) {
+      event.preventDefault();
+    }
+    dodgeNoButton();
+  }
+
+  function onNoKeyDown(event) {
+    var key = event.key || "";
+    var code = event.keyCode || event.which || 0;
+    if (key === "Enter" || key === " " || key === "Spacebar" || code === 13 || code === 32) {
+      if (event.preventDefault) {
+        event.preventDefault();
+      }
+      dodgeNoButton();
+    }
+  }
+
+  function keepNoButtonInView() {
+    if (!hasDodged || !noBtn) {
+      return;
+    }
+    var rect = noBtn.getBoundingClientRect();
+    var buttonWidth = rect.width || noBtn.offsetWidth || 96;
+    var buttonHeight = rect.height || noBtn.offsetHeight || 54;
+    var bounds = getBounds(buttonWidth, buttonHeight);
+    var left = Math.max(bounds.minLeft, Math.min(rect.left, bounds.maxLeft));
+    var top = Math.max(bounds.minTop, Math.min(rect.top, bounds.maxTop));
+    noBtn.style.left = Math.round(left) + "px";
+    noBtn.style.top = Math.round(top) + "px";
+  }
+
+  function showSuccess() {
+    if (questionPanel) {
+      questionPanel.style.display = "none";
+    }
+    if (successPanel) {
+      successPanel.className = "success-panel is-visible";
+      successPanel.style.display = "block";
+      successPanel.setAttribute("aria-hidden", "false");
+    }
+    if (confettiLayer) {
+      confettiLayer.className = "confetti-layer is-on";
+    }
+  }
+
+  function onYesActivate(event) {
+    if (event && event.preventDefault) {
+      event.preventDefault();
+    }
+    showSuccess();
+  }
+
+  function onYesKeyDown(event) {
+    var key = event.key || "";
+    var code = event.keyCode || event.which || 0;
+    if (key === "Enter" || key === " " || key === "Spacebar" || code === 13 || code === 32) {
+      if (event.preventDefault) {
+        event.preventDefault();
+      }
+      showSuccess();
+    }
+  }
+
+  function addTouchStart(element, handler) {
+    var supportsPassive = false;
+    try {
+      var testOptions = Object.defineProperty({}, "passive", {
+        get: function () {
+          supportsPassive = true;
+          return false;
+        }
+      });
+      var noop = function () {};
+      window.addEventListener("__passive_test__", noop, testOptions);
+      window.removeEventListener("__passive_test__", noop, testOptions);
+    } catch (err) {
+      supportsPassive = false;
+    }
+
+    if (supportsPassive) {
+      try {
+        element.addEventListener("touchstart", handler, { passive: false });
+      } catch (err2) {
+        element.addEventListener("touchstart", handler, false);
+      }
+    } else {
+      element.addEventListener("touchstart", handler, false);
+    }
+  }
+
+  if (yesBtn) {
+    yesBtn.addEventListener("click", onYesActivate, false);
+    yesBtn.addEventListener("keydown", onYesKeyDown, false);
+  }
+
+  if (noBtn) {
+    addTouchStart(noBtn, onNoTouchStart);
+    noBtn.addEventListener("pointerdown", onNoPointerDown, false);
+    noBtn.addEventListener("keydown", onNoKeyDown, false);
+    noBtn.addEventListener("click", function (event) {
+      if (now() < clickLockedUntil) {
+        if (event && event.preventDefault) {
+          event.preventDefault();
+        }
+        return;
+      }
+    }, false);
+  }
+
+  window.addEventListener("resize", keepNoButtonInView, false);
+  window.addEventListener("orientationchange", function () {
+    window.setTimeout(keepNoButtonInView, 120);
+    window.setTimeout(keepNoButtonInView, 360);
+  }, false);
+})();
+</script>
+</body>
+</html>
